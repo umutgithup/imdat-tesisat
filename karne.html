@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dijital Yapı Karnesi — İmdat Tesisat | QR Doğrulama</title>
+  <meta name="description" content="İmdat Tesisat QR Kodlu Dijital Tesisat & Yapı Karnesi. Duvar içi PPRC şeması, malzeme lot numaraları, 24 saat basınç testi ve bakım geçmişi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17V9a2 2 0 0 1 2-2h6v10" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 12h6a2 2 0 0 1 2 2v3" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="7" r="2.2" fill="#050911" stroke="#38bdf8" stroke-width="1.8"/>
+            <circle cx="18" cy="17" r="2.2" fill="#050911" stroke="#f97316" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">İmdat Tesisat</span>
+          <span class="brand-sub">/karne // QR PORTAL</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="index.html#teshis">Arıza Teşhis</a>
+        <a href="hizmetler.html">Hizmetler</a>
+        <a href="galeri.html">Galeri</a>
+      </nav>
+      <div class="header-cta">
+        <a href="tel:+905354573477" class="phone-pill">0535 457 34 77</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="border-top:none;padding-top:48px;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:28px;">
+          <span class="eyebrow"><span class="dot"></span> BAĞIMSIZ QR GÖRÜNÜMÜ // /karne</span>
+          <h1 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin:14px 0 10px;">Dijital Tesisat &amp; Yapı Karnesi</h1>
+          <p>Dairenin sigorta kutusundaki QR kod okutulduğunda doğrudan bu doğrulama ekranı açılır.</p>
+        </div>
+
+        <div class="passport-controls no-print">
+          <div class="segmented" role="group" aria-label="Örnek daire seçin">
+            <button type="button" class="active" data-passport="bsk">Beşiktaş / Akaretler</button>
+            <button type="button" data-passport="sis">Şişli / Nişantaşı</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnCopyPassport">Linki Kopyala</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnPrintPassport">Yazdır / PDF</button>
+            <button type="button" class="btn btn-water btn-sm" id="btnTransferPassport">Yeni Sahibine Devret</button>
+          </div>
+        </div>
+
+        <div class="passport-frame" id="passportFrame">
+          <div class="passport-head">
+            <div>
+              <div class="passport-title-row">
+                <span class="badge-ok">✓ DOĞRULANMIŞ ALTYAPI</span>
+                <span class="badge-water font-mono" id="ppId">DAIRE-BSK-2026-042</span>
+              </div>
+              <h3 id="ppTitle">Akaretler Sıraevler • Kat 3 Daire 6</h3>
+              <div class="passport-meta">
+                <span>Konum: <strong id="ppDistrict">Beşiktaş / İstanbul</strong></span>
+                <span>Teslim: <strong id="ppDate">14 Kasım 2026</strong></span>
+                <span>Garanti: <strong id="ppWarranty">14 Kasım 2031</strong></span>
+                <span>Sahip: <strong id="ppOwner">E. Yılmaz (Devredilebilir)</strong></span>
+              </div>
+            </div>
+            <div class="qr-card">
+              <div class="qr-box" id="ppQrBox"></div>
+              <div class="qr-info">
+                <strong>DİJİTAL KARNE QR</strong>
+                <span id="ppQrId">DAIRE-BSK-2026-042</span><br/>
+                <span class="text-water">imdattesisat.com/karne</span><br/>
+                <span class="text-ok">SHA-256 Mühürlü</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="passport-tabs no-print">
+            <button type="button" class="passport-tab active" data-tab="tabXray">Duvar İçi X-Ray Şema</button>
+            <button type="button" class="passport-tab" data-tab="tabMaterials">Malzeme &amp; Marka (BOM)</button>
+            <button type="button" class="passport-tab" data-tab="tabTests">Basınç &amp; Kalite Testleri</button>
+            <button type="button" class="passport-tab" data-tab="tabMaint">Bakım Takvimi</button>
+          </div>
+
+          <div class="passport-body">
+            <div class="tab-pane active" id="tabXray">
+              <div class="xray-wrap">
+                <div class="xray-canvas">
+                  <svg viewBox="0 0 560 280" width="100%" role="img" aria-label="Banyo duvarı içi PPRC boru X-Ray görünümü">
+                    <defs>
+                      <pattern id="tilePatternStandalone" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <rect width="40" height="40" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+                      </pattern>
+                    </defs>
+                    <rect x="0" y="0" width="560" height="280" rx="8" fill="#0b1220"/>
+                    <text x="16" y="24" fill="#64748b" font-family="monospace" font-size="10">DUVAR KESİTİ // ÖLÇEK 1:20 // KAPATILMADAN ÖNCEKİ KAYIT</text>
+                    <path d="M420 76 V232 H540" fill="none" stroke="#64748b" stroke-width="18" stroke-linecap="round"/>
+                    <path d="M420 76 V232 H540" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 8"/>
+                    <path d="M30 218 H120 V112 H225" fill="none" stroke="#0ea5e9" stroke-width="9" stroke-linecap="round"/>
+                    <circle cx="225" cy="112" r="9" fill="#050911" stroke="#38bdf8" stroke-width="3"/>
+                    <path d="M30 242 H280 V112 H310" fill="none" stroke="#f97316" stroke-width="9" stroke-linecap="round"/>
+                    <circle cx="310" cy="112" r="9" fill="#050911" stroke="#fb923c" stroke-width="3"/>
+                    <g id="tileOverlayLayer">
+                      <rect x="0" y="0" width="560" height="280" rx="8" fill="url(#tilePatternStandalone)" opacity="0.96"/>
+                      <rect x="165" y="106" width="210" height="68" rx="10" fill="rgba(5,9,17,0.85)" stroke="#38bdf8"/>
+                      <text x="270" y="136" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="13" font-weight="600">Seramik / Sıva Yüzeyi</text>
+                      <text x="270" y="156" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="10">X-Ray için kaydırın →</text>
+                    </g>
+                  </svg>
+                  <div class="xray-slider-bar">
+                    <span>SERAMİK</span>
+                    <input type="range" id="xraySlider" min="0" max="100" value="90" />
+                    <span class="text-water" id="xrayPct">%90 X-Ray</span>
+                  </div>
+                </div>
+                <div style="display:grid;gap:12px;">
+                  <div class="os-kv">
+                    <div class="k">BORU STANDARDI</div>
+                    <div class="v" id="ppPipeStd" style="font-size:0.86rem;">PN20 Cam Elyaf Takviyeli PPRC</div>
+                  </div>
+                  <div class="os-kv">
+                    <div class="k">BASINÇ TESTİ SONUCU</div>
+                    <div class="v text-ok" id="ppPressure" style="font-size:0.86rem;">6.2 Bar (24 Saat / 0.00 Bar Düşüm)</div>
+                  </div>
+                  <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-secondary);">
+                    Satışta alıcıya şeffaf güven sunar. Tadilat veya matkap işlemi öncesinde duvar içindeki tüm sıcak/soğuk hatlar net olarak görülür.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane" id="tabMaterials">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Kalem</th><th>Marka</th><th>Teknik Özellik</th><th>Lot / Seri No</th><th>Garanti</th></tr></thead>
+                  <tbody id="ppMaterialsBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="tab-pane" id="tabTests">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Test Prosedürü</th><th>Ölçüm Değeri</th><th>Sapma (Delta)</th><th>Sonuç</th></tr></thead>
+                  <tbody id="ppTestsBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="tab-pane" id="tabMaint">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Tarih</th><th>Bakım / Kontrol Maddesi</th><th>Durum</th></tr></thead>
+                  <tbody id="ppMaintenanceBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="passport-footer">
+            <span>İmdat Tesisat • 30 Yıllık Usta Tecrübesi, Bilgisayar Mühendisliği Hassasiyeti</span>
+            <a href="tel:+905354573477" class="font-mono text-copper">0535 457 34 77</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="transferModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Dijital Yapı Karnesini Devret</h3>
+        <button type="button" class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label for="newOwnerInput">Yeni Ev Sahibi Adı / Baş Harfleri</label>
+        <input id="newOwnerInput" type="text" placeholder="Örn. M. Kaya" />
+      </div>
+      <button type="button" class="btn btn-water" id="confirmTransfer" style="width:100%;">Devri Onayla (Simülasyon)</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
